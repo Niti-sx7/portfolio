@@ -1,0 +1,239 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #0a0a0f;
+  color: #ffffff;
+}
+
+/* Dark RPG pixel grid background */
+.grid-pattern {
+  background-image: 
+    linear-gradient(rgba(79, 39, 131, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79, 39, 131, 0.1) 1px, transparent 1px);
+  background-size: 30px 30px;
+  opacity: 0.4;
+}
+
+/* Glowing CTA button base */
+.nintendo-btn {
+  @apply relative px-6 py-3 font-bold transition-all duration-200;
+  font-family: 'Press Start 2P', cursive;
+  cursor: pointer;
+  transform: translateZ(0);
+  border-radius: 8px;
+}
+
+.nintendo-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(245, 197, 66, 0.5);
+}
+
+.nintendo-btn:active {
+  transform: translateY(0px);
+}
+
+/* Primary button - Yellow-gold glow */
+.btn-primary {
+  @apply bg-codedex-gold text-black;
+  box-shadow: 0 0 15px rgba(245, 197, 66, 0.3);
+}
+
+.btn-primary:hover {
+  @apply bg-codedex-gold;
+  box-shadow: 0 0 25px rgba(245, 197, 66, 0.6);
+}
+
+/* Secondary button - Purple glow */
+.btn-secondary {
+  @apply bg-transparent border-2 border-codedex-gold text-codedex-gold;
+  box-shadow: 0 0 15px rgba(245, 197, 66, 0.2);
+}
+
+.btn-secondary:hover {
+  @apply bg-codedex-gold text-black;
+  box-shadow: 0 0 25px rgba(245, 197, 66, 0.6);
+}
+
+/* Dark card styles with border */
+.dark-card {
+  @apply bg-codedex-card-bg border border-codedex-purple-light rounded-lg;
+  box-shadow: 0 0 20px rgba(245, 197, 66, 0.1);
+  transition: all 200ms ease-out;
+}
+
+.dark-card:hover {
+  box-shadow: 0 0 30px rgba(245, 197, 66, 0.3), 0 0 40px rgba(107, 33, 168, 0.2);
+  border-color: rgba(245, 197, 66, 0.5);
+}
+
+/* Gradient text for headings */
+.heading-gradient {
+  background: linear-gradient(to right, #f5a623, #f5c542);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.1em;
+}
+
+/* Pixel-style heading */
+.heading-pixel {
+  font-family: 'Press Start 2P', cursive;
+  letter-spacing: 0.1em;
+}
+
+/* Progress bar gradient */
+.progress-bar-gradient {
+  background: linear-gradient(to right, #f5a623, #f5c542);
+}
+
+/* Section backgrounds */
+.section-dark {
+  @apply bg-codedex-bg text-white;
+}
+
+.section-dark-purple {
+  @apply bg-gradient-to-r from-codedex-purple-dark to-codedex-purple-light text-white;
+}
+
+/* Pixel font headings */
+.heading-pixel {
+  font-family: 'Press Start 2P', cursive;
+  letter-spacing: 2px;
+  line-height: 1.3;
+}
+
+.heading-lg {
+  @apply text-4xl sm:text-5xl lg:text-6xl font-black;
+}
+
+.heading-md {
+  @apply text-2xl sm:text-3xl font-bold;
+}
+
+.heading-sm {
+  @apply text-lg font-bold;
+}
+
+/* Scanline overlay */
+.scanlines {
+  position: relative;
+}
+
+.scanlines::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.03),
+    rgba(0, 0, 0, 0.03) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+}
+
+/* Animations */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce-pixel {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7); }
+  50% { box-shadow: 0 0 0 10px rgba(255, 215, 0, 0); }
+}
+
+.animate-slide-up {
+  animation: slideInUp 0.6s ease-out;
+}
+
+.animate-bounce-pixel {
+  animation: bounce-pixel 0.6s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 2s infinite;
+}
+
+/* Responsive padding */
+@layer components {
+  .container-padding {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-spacing {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+}
+
+/* Smooth transitions */
+.transition-smooth {
+  @apply transition-all duration-300 ease-out;
+}
+
+/* Clean text utility */
+.font-clean {
+  font-family: 'DM Sans', 'Nunito', sans-serif;
+  letter-spacing: 0;
+}
+
+/* Custom aspect ratios for videos */
+.aspect-vertical {
+  aspect-ratio: 9 / 16;
+}
+
+.aspect-square {
+  aspect-ratio: 1 / 1;
+}
+
+/* Responsive padding */
+@layer components {
+  .container-padding {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-spacing {
+    @apply py-12 sm:py-16 lg:py-20;
+  }
+}
